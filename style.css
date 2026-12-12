@@ -1,0 +1,309 @@
+/* Variabel warna dan ukuran utama agar tampilan konsisten */
+:root {
+  --biru-utama: #2563eb;
+  --biru-gelap: #1d4ed8;
+  --biru-lembut: #eff6ff;
+  --latar-halaman: #f3f6fb;
+  --latar-kartu: #ffffff;
+  --teks-utama: #1e293b;
+  --teks-sekunder: #64748b;
+  --garis-batas: #e2e8f0;
+  --hijau-teks: #15803d;
+  --hijau-latar: #dcfce7;
+  --merah-teks: #dc2626;
+  --merah-latar: #fee2e2;
+  --radius-kartu: 14px;
+  --radius-input: 8px;
+  --bayangan: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Reset dasar untuk menghilangkan margin bawaan browser */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Gaya dasar halaman */
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--latar-halaman);
+  color: var(--teks-utama);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pembungkus lebar maksimal konten */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Gaya bagian header aplikasi */
+.app-header {
+  background-color: var(--biru-utama);
+  color: #ffffff;
+  padding: 1.75rem 0;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-header p {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 0.25rem;
+}
+
+/* Konten utama agar footer tetap di bawah */
+main.container {
+  flex: 1;
+}
+
+/* Gaya kartu putih bersudut membulat */
+.kartu {
+  background-color: var(--latar-kartu);
+  border-radius: var(--radius-kartu);
+  padding: 1.25rem;
+  box-shadow: var(--bayangan);
+  border: 1px solid var(--garis-batas);
+}
+
+/* Grid ringkasan keuangan (Mobile First: 1 kolom) */
+.ringkasan-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Tata letak isi kartu ringkasan menggunakan Flexbox */
+.kartu-ringkasan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.kartu-saldo {
+  border-top: 4px solid var(--biru-utama);
+}
+
+.label-ringkasan {
+  font-size: 0.875rem;
+  color: var(--teks-sekunder);
+  font-weight: 500;
+}
+
+.nilai-ringkasan {
+  font-size: 1.5rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+/* Warna status angka */
+.teks-hijau {
+  color: var(--hijau-teks);
+}
+
+.teks-merah {
+  color: var(--merah-teks);
+}
+
+.teks-biru {
+  color: var(--biru-utama);
+}
+
+/* Grid konten utama (Mobile First: 1 kolom di layar HP) */
+.konten-utama {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.judul-seksi {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--teks-utama);
+}
+
+/* Formulir transaksi menggunakan Flexbox */
+.form-transaksi {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.grup-input {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.grup-input label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--teks-utama);
+}
+
+.grup-input input,
+.grup-input select {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--garis-batas);
+  border-radius: var(--radius-input);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--teks-utama);
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grup-input input:focus,
+.grup-input select:focus {
+  outline: none;
+  border-color: var(--biru-utama);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Tombol simpan transaksi */
+.btn-utama {
+  background-color: var(--biru-utama);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-input);
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 0.25rem;
+}
+
+.btn-utama:hover {
+  background-color: var(--biru-gelap);
+}
+
+/* Pembungkus tabel agar bisa digeser ke samping di layar kecil */
+.pembungkus-tabel {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Gaya tabel riwayat transaksi */
+.tabel-transaksi {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+.tabel-transaksi th,
+.tabel-transaksi td {
+  text-align: left;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--garis-batas);
+  font-size: 0.9rem;
+}
+
+.tabel-transaksi th {
+  background-color: var(--biru-lembut);
+  color: var(--biru-gelap);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabel-transaksi tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Label warna jenis transaksi */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-pemasukan {
+  background-color: var(--hijau-latar);
+  color: var(--hijau-teks);
+}
+
+.badge-pengeluaran {
+  background-color: var(--merah-latar);
+  color: var(--merah-teks);
+}
+
+/* Gaya nominal pada baris tabel */
+.nominal-pemasukan {
+  color: var(--hijau-teks);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nominal-pengeluaran {
+  color: var(--merah-teks);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Tombol hapus per baris */
+.btn-hapus {
+  background-color: var(--merah-latar);
+  color: var(--merah-teks);
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-hapus:hover {
+  background-color: var(--merah-teks);
+  color: #ffffff;
+}
+
+/* Pesan saat riwayat transaksi masih kosong */
+.baris-kosong {
+  text-align: center !important;
+  color: var(--teks-sekunder);
+  padding: 2rem 1rem !important;
+}
+
+/* Gaya bagian footer */
+.app-footer {
+  text-align: center;
+  padding: 1.25rem 0;
+  color: var(--teks-sekunder);
+  font-size: 0.875rem;
+}
+
+/* Responsif layar tablet dan laptop (min-width: 768px) */
+@media (min-width: 768px) {
+  /* Ringkasan berubah menjadi 3 kolom sejajar */
+  .ringkasan-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Konten utama berubah menjadi 2 kolom: Form kiri, Riwayat kanan */
+  .konten-utama {
+    grid-template-columns: 1fr 1.75fr;
+    align-items: start;
+  }
+
+  .kartu {
+    padding: 1.5rem;
+  }
+}

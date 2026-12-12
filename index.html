@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Pengaturan karakter dan tampilan responsif mobile first -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dompetin | Pencatatan Uang Harian</title>
+  <!-- Menghubungkan file CSS eksternal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Bagian kepala aplikasi -->
+  <header class="app-header">
+    <div class="container">
+      <h1>Dompetin</h1>
+      <p>Pencatatan uang harian mahasiswa yang rapi dan otomatis</p>
+    </div>
+  </header>
+
+  <!-- Konten utama aplikasi -->
+  <main class="container">
+    <!-- Bagian ringkasan keuangan di bagian atas -->
+    <section class="ringkasan-grid" aria-label="Ringkasan Keuangan">
+      <article class="kartu kartu-ringkasan">
+        <span class="label-ringkasan">Total Pemasukan</span>
+        <strong id="total-pemasukan" class="nilai-ringkasan teks-hijau">Rp 0</strong>
+      </article>
+
+      <article class="kartu kartu-ringkasan">
+        <span class="label-ringkasan">Total Pengeluaran</span>
+        <strong id="total-pengeluaran" class="nilai-ringkasan teks-merah">Rp 0</strong>
+      </article>
+
+      <article class="kartu kartu-ringkasan kartu-saldo">
+        <span class="label-ringkasan">Sisa Saldo</span>
+        <strong id="sisa-saldo" class="nilai-ringkasan teks-biru">Rp 0</strong>
+      </article>
+    </section>
+
+    <!-- Tata letak utama: 1 kolom di HP, 2 kolom di laptop -->
+    <div class="konten-utama">
+      <!-- Kolom kiri: Formulir tambah transaksi -->
+      <section class="kartu seksi-form" aria-labelledby="judul-form">
+        <h2 id="judul-form" class="judul-seksi">Tambah Transaksi</h2>
+
+        <form id="form-transaksi" class="form-transaksi">
+          <div class="grup-input">
+            <label for="input-keterangan">Keterangan</label>
+            <input
+              type="text"
+              id="input-keterangan"
+              name="keterangan"
+              placeholder="Contoh: Uang saku, makan siang"
+              required
+            >
+          </div>
+
+          <div class="grup-input">
+            <label for="input-nominal">Nominal (Rp)</label>
+            <input
+              type="number"
+              id="input-nominal"
+              name="nominal"
+              placeholder="Contoh: 25000"
+              min="1"
+              step="1"
+              required
+            >
+          </div>
+
+          <div class="grup-input">
+            <label for="input-jenis">Jenis Transaksi</label>
+            <select id="input-jenis" name="jenis" required>
+              <option value="pemasukan">Pemasukan</option>
+              <option value="pengeluaran">Pengeluaran</option>
+            </select>
+          </div>
+
+          <div class="grup-input">
+            <label for="input-tanggal">Tanggal</label>
+            <input
+              type="date"
+              id="input-tanggal"
+              name="tanggal"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn-utama">Simpan Transaksi</button>
+        </form>
+      </section>
+
+      <!-- Kolom kanan: Tabel riwayat transaksi -->
+      <section class="kartu seksi-riwayat" aria-labelledby="judul-riwayat">
+        <h2 id="judul-riwayat" class="judul-seksi">Riwayat Transaksi</h2>
+
+        <div class="pembungkus-tabel">
+          <table class="tabel-transaksi">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th>Jenis</th>
+                <th>Nominal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-riwayat">
+              <!-- Baris riwayat akan diisi otomatis melalui JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bagian kaki aplikasi -->
+  <footer class="app-footer">
+    <div class="container">
+      <p>Dompetin &copy; 2026</p>
+    </div>
+  </footer>
+
+  <!-- Menghubungkan file JavaScript eksternal -->
+  <script src="script.js"></script>
+</body>
+</html>
